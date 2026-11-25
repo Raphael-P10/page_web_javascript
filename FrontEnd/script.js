@@ -62,32 +62,7 @@ function filterWorkByCategory(categoryId) {
     });
 }
 
-// Connexion
-const loginForm = document.querySelector("#login-form");
 
-if (loginForm) {
-    loginForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        fetch("http://localhost:5678/api/users/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                email: document.querySelector("#email").value,
-                password: document.querySelector("#password").value
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.token) {
-                    localStorage.setItem("token", data.token);
-                    window.location.href = "index.html";
-                } else {
-                    alert("Identifiants incorrects");
-                }
-            });
-    });
-}
 
 // Mode édition et déconnexion
 const editionMode = document.querySelector("#edition-mode");
@@ -167,6 +142,14 @@ if (closeAddModal) {
     closeAddModal.onclick = () => addModal.style.display = "none";
 }
 
+// Aperçu photo
+const photoInput = document.querySelector("#photo");
+const imagePreview = document.querySelector("#image-preview");
+
+photoInput.onchange = () => {
+    imagePreview.src = URL.createObjectURL(photoInput.files[0]);
+};
+
 // Ajout d'une photo
 const addPhotoForm = document.querySelector("#add-photo-form");
 
@@ -174,10 +157,19 @@ if (addPhotoForm) {
     addPhotoForm.onsubmit = event => {
         event.preventDefault();
 
+        const photo = document.querySelector("#photo").files[0];
+        const title = document.querySelector("#title").value.trim();
+        const category = document.querySelector("#category").value;
+
+        if (!photo || !title || !category) {
+            alert("Veuillez remplir tous les champs.");
+            return;
+        }
+
         const formData = new FormData();
-        formData.append("image", document.querySelector("#photo").files[0]);
-        formData.append("title", document.querySelector("#title").value);
-        formData.append("category", document.querySelector("#category").value);
+        formData.append("image", photo);
+        formData.append("title", title);
+        formData.append("category", category);
 
         fetch("http://localhost:5678/api/works", {
             method: "POST",
