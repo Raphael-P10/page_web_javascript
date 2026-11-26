@@ -50,8 +50,12 @@
 			</article>
 		</section>
 		<section id="portfolio">
-			<h2>Mes Projets</h2>
-			<button id="edit-button">Modifier</button>
+			<div class="portfolio-title">
+				<h2>Mes Projets</h2>
+				<button id="edit-button">
+					<i class="fa-solid fa-pen-to-square"></i> modifier
+				</button>
+			</div>
 			<div class="filters"></div>
 			<div class="gallery"></div>
 		</section>
@@ -99,10 +103,18 @@
 			</span>
 			<h2>Ajout photo</h2>
 			<form id="add-photo-form">
-				<input type="file" id="photo" accept="image/*">
-				<img id="image-preview" width="200">
+				<div class="photo-upload">
+					<label for="photo">
+						<i class="fa-regular fa-image"></i>
+						<span>+ Ajouter photo</span>
+						<small>jpg, png : 4mo max</small>
+					</label>
+					<input type="file" id="photo" accept="image/*">
+					<img id="image-preview">
+				</div>
 				<label for="title">Titre</label>
 				<input type="text" id="title">
+
 				<label for="category">Catégorie</label>
 				<select id="category">
 					<option value="">Choisir une catégorie</option>

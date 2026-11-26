@@ -3,7 +3,14 @@
 }
 
 .modal-content {
-    border: 1px solid black;
+    box-sizing: border-box;
+    width: 630px;
+    max-width: 90%;
+    height: 670px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    border-radius: 10px;
     position: fixed;
     z-index: 1000;
     top: 50%;
@@ -26,23 +33,185 @@
 #modal-gallery {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
+    gap: 20px 10px;
+    margin-top: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #B3B3B3;
 }
 
 #modal-gallery img {
     width: 100%;
-    height: 150px;
+    height: 105px;
     object-fit: cover;
 }
 
 #modal h2 {
     font-family: "Work Sans";
     font-weight: 400;
-    font-size: 26px;
+    font-size: 22px;
     color: black;
     text-align: center;
 }
 
+#close-modal {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+#add-photo-button {
+    display: block;
+    width: 210px;
+    margin: 40px auto 0;
+    padding: 10px;
+    border: none;
+    border-radius: 60px;
+    background-color: #1D6154;
+    color: white;
+    font-family: "Syne";
+    font-weight: 700;
+}
+
 #back-modal {
     user-select: none;
+}
+
+#modal-gallery>div {
+    position: relative;
+}
+
+#modal-gallery button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: none;
+    background-color: black;
+    color: white;
+}
+
+#modal-gallery button i {
+    font-size: 10px;
+}
+
+#add-modal .modal-content {
+    width: 565px;
+    height: 600px;
+    padding: 40px 90px;
+}
+
+
+/* Deuxième modale : ajout photo */
+
+#add-modal h2 {
+    font-family: "Work Sans";
+    font-weight: 400;
+    font-size: 22px;
+    color: black;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#add-photo-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.photo-upload {
+    position: relative;
+    height: 150px;
+    margin-bottom: 25px;
+    background-color: #E8F1F6;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo-upload label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #306685;
+}
+
+.photo-upload label i {
+    font-size: 50px;
+    color: #B9C5CC;
+}
+
+.photo-upload label span {
+    background-color: #CBD9DF;
+    border-radius: 60px;
+    padding: 10px 30px;
+}
+
+.photo-upload label small {
+    font-size: 10px;
+    color: #444;
+}
+
+#photo {
+    display: none;
+}
+
+#image-preview {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #E8F1F6;
+    pointer-events: none;
+}
+
+#add-photo-form>label {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#add-photo-form>input,
+#add-photo-form>select {
+    height: 40px;
+    margin-bottom: 25px;
+    border: none;
+    background-color: white;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+#add-photo-form button {
+    width: 210px;
+    height: 36px;
+    margin: 35px auto 0;
+    border: none;
+    border-radius: 60px;
+    background-color: #A7A7A7;
+    color: white;
+    font-family: "Syne";
+    font-weight: 700;
+}
+
+#add-modal #back-modal {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+}
+
+#add-modal #close-add-modal {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+#add-photo-form input,
+#add-photo-form select {
+    font-family: "Work Sans", sans-serif;
+}
+
+#add-photo-form button.active {
+    background-color: #1D6154;
 }

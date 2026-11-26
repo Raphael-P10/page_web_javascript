@@ -29,7 +29,8 @@ fetch("http://localhost:5678/api/categories")
         if (filters) {
             const buttonTous = document.createElement("button");
             buttonTous.textContent = "Tous";
-            buttonTous.onclick = () => filterWorkByCategory(null);
+            buttonTous.classList.add("active");
+            buttonTous.onclick = () => filterWorkByCategory(null, buttonTous);
             filters.appendChild(buttonTous);
         }
 
@@ -37,7 +38,7 @@ fetch("http://localhost:5678/api/categories")
             if (filters) {
                 const button = document.createElement("button");
                 button.textContent = category.name;
-                button.onclick = () => filterWorkByCategory(category.id);
+                button.onclick = () => filterWorkByCategory(category.id, button);
                 filters.appendChild(button);
             }
 
@@ -51,7 +52,14 @@ fetch("http://localhost:5678/api/categories")
     });
 
 // Filtrage des projets
-function filterWorkByCategory(categoryId) {
+function filterWorkByCategory(categoryId, selectedButton) {
+
+    document.querySelectorAll(".filters button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    selectedButton.classList.add("active");
+
     document.querySelectorAll(".gallery figure").forEach(figure => {
         const title = figure.querySelector("figcaption").textContent;
         const work = allWorks.find(work => work.title === title);

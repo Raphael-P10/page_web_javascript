@@ -33,7 +33,9 @@ if (token && editButton && modal) {
             const container = document.createElement("div");
             container.innerHTML = `
                 <img src="${work.imageUrl}" alt="${work.title}">
-                <button><i class="fa-solid fa-trash-can"></i></button>
+                <button type="button">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
             `;
 
             container.querySelector("button").onclick = () => {
@@ -83,15 +85,33 @@ const photoInput = document.querySelector("#photo");
 const imagePreview = document.querySelector("#image-preview");
 
 photoInput.onchange = () => {
-    imagePreview.src = URL.createObjectURL(photoInput.files[0]);
+    if (photoInput.files[0]) {
+        imagePreview.src = URL.createObjectURL(photoInput.files[0]);
+        imagePreview.style.display = "block";
+    }
 };
 
 // Ajout d'une photo
 const addPhotoForm = document.querySelector("#add-photo-form");
 
+const validateButton = addPhotoForm.querySelector("button[type='submit']");
+
+function checkForm() {
+    const photo = photoInput.files[0];
+    const title = document.querySelector("#title").value.trim();
+    const category = document.querySelector("#category").value;
+
+    validateButton.classList.toggle("active", !!(photo && title && category));
+}
+
+photoInput.addEventListener("change", checkForm);
+document.querySelector("#title").addEventListener("input", checkForm);
+document.querySelector("#category").addEventListener("change", checkForm);
+
 if (addPhotoForm) {
     addPhotoForm.onsubmit = event => {
         event.preventDefault();
+        if (!validateButton.classList.contains("active")) return;
 
         const photo = document.querySelector("#photo").files[0];
         const title = document.querySelector("#title").value.trim();
