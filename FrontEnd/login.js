@@ -1,7 +1,20 @@
 // Connexion
 const loginForm = document.querySelector("#login-form");
+const emailInput = document.querySelector("#email");
+const passwordInput = document.querySelector("#password");
 
 if (loginForm) {
+    const loginButton = loginForm.querySelector("input[type='submit']");
+    loginButton.disabled = true;
+
+    function checkLoginForm() {
+        loginButton.disabled = !(
+            emailInput.value.trim() && passwordInput.value.trim()
+        );
+    }
+
+    emailInput.addEventListener("input", checkLoginForm);
+    passwordInput.addEventListener("input", checkLoginForm);
     loginForm.addEventListener("submit", event => {
         event.preventDefault();
 
@@ -11,8 +24,8 @@ if (loginForm) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                email: document.querySelector("#email").value,
-                password: document.querySelector("#password").value
+                email: emailInput.value,
+                password: passwordInput.value
             })
         })
             .then(response => {

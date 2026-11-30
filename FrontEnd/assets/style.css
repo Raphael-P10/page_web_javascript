@@ -403,3 +403,7 @@ body:has(#login-form) main h2 {
 body:has(#login-form) footer {
 	margin-top: 410px;
 }
+
+#login-form input[type="submit"]:disabled {
+	background-color: #a7a7a7;
+}

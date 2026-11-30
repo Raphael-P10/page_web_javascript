@@ -42,7 +42,21 @@ if (token && editButton && modal) {
                 fetch(`http://localhost:5678/api/works/${work.id}`, {
                     method: "DELETE",
                     headers: { "Authorization": "Bearer " + token }
-                }).then(() => window.location.reload());
+                })
+                    .then(response => {
+                        if (!response.ok) throw new Error();
+
+                        allWorks = allWorks.filter(item => item.id !== work.id);
+
+                        container.remove();
+
+                        document.querySelectorAll(".gallery figure").forEach(figure => {
+                            if (figure.querySelector("img").src === work.imageUrl) {
+                                figure.remove();
+                            }
+                        });
+                    })
+                    .catch(() => alert("Erreur lors de la suppression de la photo"));
             };
 
             modalGallery.appendChild(container);
@@ -85,8 +99,25 @@ const photoInput = document.querySelector("#photo");
 const imagePreview = document.querySelector("#image-preview");
 
 photoInput.onchange = () => {
-    if (photoInput.files[0]) {
-        imagePreview.src = URL.createObjectURL(photoInput.files[0]);
+    const photo = photoInput.files[0];
+
+    if (photo) {
+        const formatsAutorises = ["image/jpeg", "image/png"];
+        const tailleMax = 4 * 1024 * 1024;
+
+        if (!formatsAutorises.includes(photo.type)) {
+            alert("Veuillez sélectionner une image au format JPG ou PNG.");
+            photoInput.value = "";
+            return;
+        }
+
+        if (photo.size > tailleMax) {
+            alert("L'image ne doit pas dépasser 4 Mo.");
+            photoInput.value = "";
+            return;
+        }
+
+        imagePreview.src = URL.createObjectURL(photo);
         imagePreview.style.display = "block";
     }
 };
@@ -136,9 +167,49 @@ if (addPhotoForm) {
                 if (!response.ok) throw new Error();
                 return response.json();
             })
-            .then(() => {
+            .then(newWork => {
+                allWorks.push(newWork);
+
+                const figure = document.createElement("figure");
+                figure.innerHTML = `
+        <img src="${newWork.imageUrl}" alt="${newWork.title}">
+        <figcaption>${newWork.title}</figcaption>
+    `;
+                document.querySelector(".gallery").appendChild(figure);
+
+                const container = document.createElement("div");
+                container.innerHTML = `
+        <img src="${newWork.imageUrl}" alt="${newWork.title}">
+        <button type="button">
+            <i class="fa-solid fa-trash-can"></i>
+        </button>
+    `;
+
+                container.querySelector("button").onclick = () => {
+                    fetch(`http://localhost:5678/api/works/${newWork.id}`, {
+                        method: "DELETE",
+                        headers: { "Authorization": "Bearer " + token }
+                    })
+                        .then(response => {
+                            if (!response.ok) throw new Error();
+
+                            allWorks = allWorks.filter(item => item.id !== newWork.id);
+                            container.remove();
+                            figure.remove();
+                        })
+                        .catch(() => alert("Erreur lors de la suppression de la photo"));
+                };
+
+                modalGallery.appendChild(container);
+
+                addPhotoForm.reset();
+                imagePreview.style.display = "none";
+                validateButton.classList.remove("active");
+
+                addModal.style.display = "none";
+                modal.style.display = "block";
+
                 alert("Photo ajoutée !");
-                window.location.reload();
             })
             .catch(() => alert("Erreur lors de l'ajout de la photo"));
     };
